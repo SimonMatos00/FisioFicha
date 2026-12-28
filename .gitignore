@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Compilação
+dist/
+build/
+coverage/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Configurações pessoais
+.vscode/
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Backups
+*.bak
+*.dump
+*.backup
