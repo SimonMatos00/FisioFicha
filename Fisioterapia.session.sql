@@ -1,0 +1,4 @@
+CREATE TABLE usuario(
+    ID INT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+)

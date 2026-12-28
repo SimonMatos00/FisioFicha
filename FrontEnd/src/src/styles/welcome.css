@@ -1,0 +1,78 @@
+dialog.welcome {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: linear-gradient(140deg, #0e9384 10%, #2b8fd6);
+}
+.welcome[open] { display: grid; place-items: center; }
+.welcome::backdrop { background: transparent; }
+.welcome:not(.covered) > * { visibility: hidden; }
+.welcome svg { width: clamp(128px, 27vmin, 240px); overflow: visible; }
+.welcome span {
+  position: absolute;
+  top: calc(50% + clamp(92px, 19vmin, 170px));
+  width: 24px;
+  height: 24px;
+  border: 2px solid #ffffff40;
+  border-top-color: white;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome.covered .head {
+    transform-origin: 50px 23px;
+    animation: welcome-head 1.05s ease-in-out both;
+  }
+  .welcome.covered .spine, .welcome.covered .legs,
+  .welcome.covered .left, .welcome.covered .right {
+    transform-origin: 50px 49px;
+    animation: welcome-grow .75s .57s cubic-bezier(.22,.8,.3,1) both;
+  }
+  .welcome.covered .legs { transform-origin: 50px 72px; animation-delay: .86s; }
+  .welcome.covered .left { animation-delay: .76s; }
+  .welcome.covered .right { animation-delay: .88s; }
+  .welcome.covered .torso {
+    transform-origin: 50px 72px;
+    animation: welcome-lean 3.3s .85s ease-in-out infinite;
+  }
+  .welcome.covered .forearm {
+    transform-origin: 69px 43px;
+    animation: welcome-wave 3.3s 1.16s ease-in-out infinite;
+  }
+  .welcome.covered span {
+    animation: welcome-spin 1.1s linear infinite, welcome-show .5s 1.3s both;
+  }
+}
+@keyframes welcome-head {
+  0% { transform: translateY(32px) scale(0); }
+  35% { transform: translateY(32px) scale(1); }
+  85% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+@keyframes welcome-grow {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+@keyframes welcome-lean {
+  0%, 100% { transform: rotate(0); }
+  27% { transform: rotate(-8deg); }
+  48% { transform: rotate(-4deg); }
+  65% { transform: rotate(-7deg); }
+}
+@keyframes welcome-wave {
+  0%, 100% { transform: rotate(0); }
+  14% { transform: rotate(-32deg); }
+  27% { transform: rotate(22deg); }
+  40% { transform: rotate(-30deg); }
+  53% { transform: rotate(17deg); }
+  67% { transform: rotate(-19deg); }
+  82% { transform: rotate(4deg); }
+}
+@keyframes welcome-show { from { opacity: 0; } }
+@keyframes welcome-spin { to { transform: rotate(360deg); } }
