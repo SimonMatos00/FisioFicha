@@ -1,0 +1,23 @@
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.page-head p { color: var(--muted); margin-top: 2px; }
+.page-head > div > p:first-child { margin: 0 0 2px; font-size: 0.88rem; }
+.page-head > div > p:first-child::first-letter { text-transform: uppercase; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.back-link:hover { color: var(--primary-strong); }

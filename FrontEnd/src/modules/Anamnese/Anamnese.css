@@ -1,0 +1,190 @@
+/* ---------- Grade de pontuação (GMFM) ---------- */
+.scoregrid { display: grid; gap: 8px; }
+.scoregrid__row {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.scoregrid__row.is-answered { background: var(--surface-tint); border-color: var(--primary-tint); }
+.scoregrid__n {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-weight: 750;
+  font-size: 0.84rem;
+}
+.scoregrid__label { align-self: center; font-size: 0.92rem; }
+.scoregrid__row .choices { grid-column: 1 / -1; }
+.scoregrid__row .choices--seg .choice { flex: 1; }
+@media (min-width: 760px) {
+  .scoregrid__row { grid-template-columns: 34px 1fr auto; align-items: center; }
+  .scoregrid__row .choices { grid-column: auto; }
+  .scoregrid__row .choices--seg .choice { flex: none; }
+}
+.scoregrid__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-weight: 700;
+}
+.scoregrid__total span { display: grid; }
+.scoregrid__total span small { font-weight: 550; color: var(--muted); }
+.scoregrid__total strong { font-size: 1.5rem; }
+.scoregrid__total strong small { font-size: 0.9rem; color: var(--muted); }
+
+/* ---------- Matriz (D/E, repouso/teste) ---------- */
+.matrix { display: grid; gap: 8px; }
+.matrix__row {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.matrix__label { font-weight: 700; font-size: 0.92rem; }
+.matrix__sides { display: grid; gap: 8px; }
+.matrix__side { display: grid; gap: 4px; }
+.matrix .choices--seg .choice { flex: 1 1 auto; min-width: 40px; padding: 6px 8px; }
+@media (min-width: 600px) {
+  .matrix__side { grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
+  .matrix .choices--seg .choice { flex: none; min-width: var(--tap); padding: 6px 12px; }
+}
+.matrix__sidelabel {
+  min-width: 26px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.matrix--compact .matrix__row { padding: 10px 12px; }
+@media (min-width: 900px) {
+  .matrix__row { grid-template-columns: 190px 1fr; align-items: center; }
+  .matrix--compact .matrix__sides { grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+
+/* ---------- Escala com descrição ---------- */
+.scale { display: grid; gap: 8px; }
+.scale__opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.scale__opt:hover { border-color: var(--primary); }
+.scale__opt.is-on { border-color: var(--primary); background: var(--primary-soft); }
+.scale__value {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-weight: 800;
+}
+.scale__opt.is-on .scale__value { background: var(--primary); border-color: var(--primary); color: #fff; }
+.scale__text { display: grid; gap: 2px; font-size: 0.9rem; align-self: center; }
+.scale__text span { color: var(--muted); font-size: 0.84rem; }
+.scale--compact { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); }
+.scale--compact .scale__opt { flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; text-align: center; }
+.scale--compact .scale__text { font-size: 0.7rem; line-height: 1.2; }
+
+/* ---------- Anamnese: progresso e etapas ---------- */
+.aform { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; scroll-margin-top: calc(var(--topbar-h) + 64px); }
+@media (min-width: 960px) {
+  .aform { scroll-margin-top: 72px; }
+}
+.aform__progress { padding: 16px; }
+.aform__progress-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 10px; }
+.aform__progress-top strong { display: block; }
+.aform__pct { font-size: 1.6rem; font-weight: 800; color: var(--primary-strong); letter-spacing: -0.03em; }
+
+.stepper {
+  display: flex;
+  gap: 6px;
+  margin: 14px -16px -6px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.stepper__item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px 0 7px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.stepper__item:hover { border-color: var(--primary-tint); }
+.stepper__dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+.stepper__item.is-started .stepper__dot { background: var(--accent-soft); color: var(--accent-strong); }
+.stepper__item.is-done .stepper__dot { background: var(--success); color: #fff; }
+.stepper__item.is-current { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-strong); }
+.stepper__item.is-current .stepper__dot { background: var(--primary); color: #fff; }
+.stepper__label { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.aform__section-head { display: grid; gap: 4px; margin-bottom: 22px; }
+.aform__section-head h3 { font-size: 1.25rem; }
+
+/* Barra de ações fixa no rodapé (acima da navegação inferior no celular) */
+.actionbar {
+  position: sticky;
+  bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom) + 10px);
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+.actionbar .btn { flex: 1; padding: 0 12px; }
+@media (min-width: 640px) {
+  .actionbar { justify-content: flex-end; }
+  .actionbar .btn { flex: none; padding: 0 20px; }
+  .actionbar .btn:first-child { margin-right: auto; }
+}
+@media (min-width: 960px) {
+  .actionbar { bottom: 16px; }
+}

@@ -1,0 +1,110 @@
+/* ---------- Autenticação ---------- */
+.auth { min-height: 100dvh; display: grid; }
+.auth__aside { display: none; }
+.auth__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 40px;
+  background:
+    radial-gradient(circle at 15% 0%, rgb(14 147 132 / 10%), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgb(43 143 214 / 10%), transparent 45%),
+    var(--bg);
+}
+.auth__card { width: 100%; max-width: 440px; display: grid; gap: 18px; }
+.auth__card--wide { max-width: 860px; }
+.auth__logo { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.auth__logo h1 { font-size: 1.6rem; }
+.auth__logo--row { display: flex; align-items: center; text-align: left; gap: 14px; }
+.auth__logo--row h1 { font-size: 1.35rem; }
+.auth__form { display: grid; gap: 16px; padding: 24px 20px; }
+.auth__row { display: flex; justify-content: flex-end; margin-top: -6px; }
+.auth__row a { font-size: 0.86rem; font-weight: 650; text-decoration: none; }
+.auth__switch { text-align: center; font-size: 0.9rem; color: var(--muted); }
+.auth__switch a { font-weight: 700; }
+.auth__seal { display: flex; justify-content: center; }
+.auth__actions { display: flex; gap: 10px; }
+.auth__actions .btn--primary { flex: 1; }
+
+.steps-dots { display: flex; gap: 6px; }
+.steps-dots span { flex: 1; height: 6px; border-radius: 99px; background: var(--border); transition: background-color 0.2s; }
+.steps-dots span.is-on { background: var(--primary); }
+
+@media (min-width: 960px) {
+  .auth { grid-template-columns: minmax(380px, 0.9fr) 1.1fr; }
+  .auth__aside {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    color: #fff;
+    background:
+      radial-gradient(circle at 85% 15%, rgb(255 255 255 / 14%), transparent 40%),
+      linear-gradient(155deg, #0a6a60, #0e9384 50%, #2b8fd6);
+  }
+  .auth__aside .brand__mark { background: rgb(255 255 255 / 18%); box-shadow: none; }
+  .auth__brand { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; font-weight: 800; }
+  .auth__headline { font-size: 2rem; line-height: 1.2; max-width: 440px; margin-bottom: 28px; }
+  .auth__points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .auth__points li { display: flex; align-items: center; gap: 12px; font-weight: 550; }
+  .auth__points li span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 16%);
+    flex: none;
+  }
+  .auth__foot { opacity: 0.75; font-size: 0.85rem; }
+  .auth__form { padding: 28px; }
+}
+
+@media (min-width: 960px) {
+  .auth__aside.auth__photo {
+    padding: clamp(22px, 3vw, 48px);
+    justify-content: flex-end;
+    gap: 2.5vh;
+    overflow: auto;
+    background:
+      linear-gradient(to top, #042a36fa, #043445e6 30%, #053847b8 51%, transparent 74%),
+      white url('../../assets/login.png') center top / cover no-repeat;
+    box-shadow: 8px 0 30px rgb(4 42 54 / 14%);
+    text-shadow: 0 2px 6px rgb(0 20 32 / 55%);
+  }
+  .auth__photo .auth__brand {
+    align-self: flex-start;
+    margin-bottom: auto;
+    color: #075c59;
+    text-shadow: 0 1px 6px white;
+  }
+  .auth__photo .brand__mark {
+    background: linear-gradient(140deg, #0e9384, #2b8fd6);
+    color: white;
+    box-shadow: 0 4px 14px #06374433;
+  }
+  .auth__photo .auth__headline {
+    font-size: clamp(1.35rem, min(2.2vw, 3.6vh), 2rem);
+    margin-bottom: 2.3vh;
+  }
+  .auth__photo .auth__points { gap: 1.3vh; font-size: .9rem; }
+  .auth__photo .auth__points li span { width: 32px; height: 32px; flex: none; }
+  .auth__photo .auth__foot { opacity: .9; }
+  @media (prefers-reduced-motion: no-preference) {
+    .auth__photo :is(.auth__headline, .auth__points li, .auth__foot) {
+      animation: auth-enter .75s cubic-bezier(.2,.75,.24,1) backwards;
+    }
+    .auth__photo .auth__points li:nth-child(1) { animation-delay: .13s; }
+    .auth__photo .auth__points li:nth-child(2) { animation-delay: .23s; }
+    .auth__photo .auth__points li:nth-child(3) { animation-delay: .33s; }
+    .auth__photo .auth__points li:nth-child(4) { animation-delay: .43s; }
+    .auth__photo .auth__foot { animation-delay: .53s; }
+  }
+  @keyframes auth-enter {
+    from { opacity: 0; transform: translateX(-48px); }
+  }
+}

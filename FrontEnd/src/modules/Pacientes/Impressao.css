@@ -1,0 +1,45 @@
+/* ---------- Impressão / PDF ---------- */
+.print-only { display: none; }
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .sidebar,
+  .topbar,
+  .bottomnav,
+  .drawer,
+  .drawer-backdrop,
+  .toast-region,
+  .screen-only { display: none !important; }
+  .app__content { margin: 0 !important; }
+  .main { padding: 0; max-width: none; }
+  .print-only { display: block; }
+}
+
+.report { color: #111; }
+.report h1 { font-size: 18pt; margin: 6px 0 12px; }
+.report h2 { font-size: 13pt; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--primary); color: var(--primary-strong); }
+.report h3 { font-size: 11pt; margin: 12px 0 6px; }
+.report__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ccc;
+  font-size: 9pt;
+  color: #555;
+}
+.report__head div { display: grid; }
+.report__head strong { color: var(--primary-strong); font-size: 11pt; }
+.report dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin: 0; }
+.report__pair { break-inside: avoid; }
+.report__wide { grid-column: 1 / -1; break-inside: avoid; }
+.report dt { font-size: 8.5pt; color: #666; font-weight: 600; }
+.report dd { margin: 0; white-space: pre-wrap; }
+.report table { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 9pt; }
+.report th,
+.report td { padding: 4px 6px; border: 1px solid #d5d5d5; text-align: left; vertical-align: top; }
+.report th { background: #f2f6f7; }
+.report__entry { padding: 6px 0; border-bottom: 1px solid #eee; break-inside: avoid; }
+.report__entry p { white-space: pre-wrap; }
+.report__foot { margin-top: 24px; padding-top: 8px; border-top: 1px solid #ccc; font-size: 8pt; color: #666; }

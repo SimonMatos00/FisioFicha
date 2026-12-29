@@ -1,0 +1,50 @@
+/* ---------- Planos e pagamento ---------- */
+.plans { display: grid; gap: 14px; margin-top: 4px; }
+@media (min-width: 720px) {
+  .plans { grid-template-columns: repeat(3, 1fr); }
+}
+.plan {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.plan:hover { border-color: var(--primary); }
+.plan.is-on { border-color: var(--primary); box-shadow: 0 0 0 3px rgb(14 147 132 / 18%); background: var(--surface-tint); }
+.plan__tag {
+  position: absolute;
+  top: -11px;
+  right: 16px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+.plan__name { font-weight: 750; color: var(--primary-strong); }
+.plan__price { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
+.plan__price small { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.plan ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 0.86rem; color: var(--text-2); }
+.plan li { display: flex; align-items: flex-start; gap: 8px; }
+.plan li svg { flex: none; margin-top: 2px; color: var(--primary); }
+
+.order-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+.pix { display: grid; justify-items: center; gap: 12px; padding: 8px; text-align: center; font-size: 0.88rem; }
+.pix__qr { width: 184px; height: 184px; padding: 8px; border-radius: 16px; border: 1px solid var(--border); background: #fff; }
